@@ -39,7 +39,7 @@ CREATE TABLE users (
                        email VARCHAR(100) NOT NULL,
                        password_hash VARCHAR(255) NOT NULL ,
                        CONSTRAINT pk_users PRIMARY KEY (id),
-                       CONSTRAINT uk_users_cpf (cpf)
+                       CONSTRAINT uk_users_cpf UNIQUE (cpf)
 );
 
 CREATE INDEX idx_pet_tutor_id ON pet (tutor_id);

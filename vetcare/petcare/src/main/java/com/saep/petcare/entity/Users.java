@@ -1,5 +1,6 @@
 package com.saep.petcare.entity;
 
+import com.clinica.vet.config.CpfCryptoConverter;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,7 +15,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class User {
+public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
@@ -22,8 +23,8 @@ public class User {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Convert(converter = com.clinica.vet.config.CpfCryptoConverter.class)
-    @Column(nullable = false, unique = true)
+    @Convert(converter = CpfCryptoConverter.class)
+    @Column(nullable = false)
     private String cpf;
 
     @Column(nullable = false, length = 100)
