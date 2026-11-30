@@ -33,7 +33,8 @@ public class Pet {
     @Column(nullable = false)
     private LocalDate dataNascimento;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tutor_id", nullable = false)
     private Tutor tutor;
 
 }

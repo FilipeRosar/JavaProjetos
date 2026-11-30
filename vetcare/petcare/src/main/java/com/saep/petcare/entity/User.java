@@ -9,7 +9,7 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,6 +22,13 @@ public class User {
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Convert(converter = com.clinica.vet.config.CpfCryptoConverter.class)
     @Column(nullable = false, unique = true)
     private String cpf;
+
+    @Column(nullable = false, length = 100)
+    private String email;
+
+    @Column(nullable = false)
+    private String passwordHash;
 }
